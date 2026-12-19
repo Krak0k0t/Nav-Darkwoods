@@ -1,0 +1,1018 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Ruslan Display', Georgia, serif;
+    --font-body: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0e0b09;
+    color: #e6d7bd;
+    font-family: var(--font-body);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hud-text-shadow {
+    text-shadow: 0 1px 2px rgba(10, 6, 4, 0.96), 0 0 8px rgba(10, 6, 4, 0.72);
+  }
+
+  .slavic-embossed {
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.92), 0 -1px 0 rgba(235, 198, 128, 0.14);
+  }
+
+  .slavic-ink-shadow {
+    text-shadow: 0 1px 0 rgba(255, 244, 214, 0.45);
+  }
+
+  /* Tanned dark leather & wrought-iron braced field journal container */
+  .slavic-frame,
+  .slavic-leather {
+    background:
+      radial-gradient(ellipse at 50% 8%, rgba(88, 60, 34, 0.28), transparent 68%),
+      radial-gradient(ellipse at 50% 100%, rgba(12, 8, 5, 0.72), transparent 65%),
+      linear-gradient(180deg, #241911 0%, #19120c 54%, #110c08 100%);
+    border: 1px solid rgba(138, 104, 58, 0.62);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 0 1px rgba(36, 24, 15, 0.92),
+      inset 0 0 22px rgba(6, 4, 2, 0.78),
+      inset 0 1px 0 rgba(212, 170, 102, 0.18),
+      0 12px 28px rgba(4, 3, 2, 0.84);
+  }
+
+  /* Heavy vertical carved bog-oak command board for Pause & Settings Modals */
+  .slavic-wooden-board {
+    background-color: #1a120c;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, rgba(118, 82, 44, 0.28), transparent 62%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, transparent 14%, transparent 86%, rgba(0, 0, 0, 0.34) 100%),
+      repeating-linear-gradient(90deg, rgba(160, 118, 64, 0.03) 0 2px, rgba(0, 0, 0, 0.08) 2px 11px),
+      linear-gradient(180deg, #2b1e13 0%, #1d140d 55%, #120c07 100%);
+    border: 2px solid #3e2723;
+    border-radius: 0.375rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(146, 108, 60, 0.34),
+      inset 0 0 28px rgba(5, 3, 2, 0.88),
+      inset 0 1px 0 rgba(214, 174, 106, 0.2),
+      0 20px 50px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Darkened bog-oak carved timber beam */
+  .slavic-oak {
+    background:
+      repeating-linear-gradient(90deg, rgba(168, 126, 70, 0.025) 0 3px, rgba(0, 0, 0, 0.06) 3px 10px),
+      linear-gradient(180deg, #2d2015 0%, #1f160e 50%, #150e09 100%);
+    border: 1px solid rgba(142, 108, 60, 0.58);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 1px 0 rgba(216, 174, 104, 0.18),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.8),
+      0 6px 18px rgba(4, 3, 2, 0.72);
+  }
+
+  /* Aged yellowed chronicle parchment scroll with burnt edges & fiber grain */
+  .slavic-parchment {
+    background-color: #c8b082;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23p)' opacity='0.075'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 18% 14%, rgba(252, 240, 212, 0.38), transparent 54%),
+      radial-gradient(ellipse at 85% 86%, rgba(108, 74, 36, 0.36), transparent 52%),
+      radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(56, 32, 12, 0.28) 100%),
+      linear-gradient(172deg, #dccba5 0%, #cdb689 54%, #b59966 100%);
+    color: #24160d;
+    border: 2px solid #3e2723;
+    border-radius: 0.375rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(107, 78, 43, 0.52),
+      inset 0 0 28px rgba(54, 33, 14, 0.55),
+      inset 0 1px 0 rgba(255, 246, 222, 0.45),
+      0 20px 50px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Carved wood / iron recessed slot */
+  .slavic-inset {
+    background: linear-gradient(180deg, #120d09 0%, #19130d 100%);
+    border: 1px solid rgba(124, 94, 52, 0.44);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.88),
+      0 1px 0 rgba(212, 172, 108, 0.08);
+  }
+
+  /* Carved mossy basalt rune tablet for abilities & commands */
+  .slavic-stone-tile {
+    background:
+      radial-gradient(circle at 22% 20%, rgba(118, 126, 114, 0.14), transparent 58%),
+      linear-gradient(180deg, #2b2e29 0%, #1e211d 55%, #151714 100%);
+    border: 1px solid rgba(138, 114, 72, 0.52);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 0 rgba(210, 206, 186, 0.16),
+      inset 0 -2px 5px rgba(0, 0, 0, 0.85),
+      0 3px 8px rgba(0, 0, 0, 0.55);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .slavic-stone-tile:hover:not(:disabled) {
+    border-color: rgba(210, 160, 82, 0.78);
+    box-shadow:
+      inset 0 1px 0 rgba(235, 205, 140, 0.26),
+      0 0 12px rgba(196, 130, 44, 0.24),
+      0 4px 10px rgba(0, 0, 0, 0.65);
+  }
+
+  .slavic-stone-tile:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+    box-shadow:
+      inset 0 0 14px rgba(216, 110, 38, 0.45),
+      0 0 16px rgba(216, 122, 42, 0.35);
+  }
+
+  /* Engraved dark oxblood & bronze battle banner CTA (muted, no stray side bullets) */
+  .slavic-banner-cta {
+    background: linear-gradient(180deg, #5e241c 0%, #441913 56%, #2f100c 100%);
+    color: #efe0c2;
+    border: 1px solid #9c773c;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 0 rgba(236, 202, 138, 0.24),
+      inset 0 -2px 6px rgba(16, 4, 2, 0.86),
+      0 8px 22px rgba(0, 0, 0, 0.68);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  .slavic-banner-cta:hover {
+    filter: brightness(1.08);
+    border-color: #c69a4f;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(246, 218, 160, 0.36),
+      0 0 16px rgba(176, 118, 44, 0.26),
+      0 10px 24px rgba(0, 0, 0, 0.76);
+  }
+
+  .slavic-banner-cta:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  /* Muted Oxblood Crimson Banner CTA */
+  .slavic-banner-cta-muted {
+    background: linear-gradient(180deg, #54201a 0%, #3d1612 55%, #2a0e0b 100%);
+    color: #efe0c2;
+    border: 1px solid #96733c;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 0 rgba(236, 206, 148, 0.22),
+      inset 0 -2px 6px rgba(18, 4, 2, 0.85),
+      0 8px 22px rgba(0, 0, 0, 0.65);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  .slavic-banner-cta-muted:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .slavic-banner-cta-muted:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .hud-scale-top-left {
+    transform: scale(var(--ui-scale, 1));
+    transform-origin: top left;
+  }
+
+  .hud-scale-top-right {
+    transform: scale(var(--ui-scale, 1));
+    transform-origin: top right;
+  }
+
+  .hud-scale-bottom-left {
+    transform: scale(var(--ui-scale, 1));
+    transform-origin: bottom left;
+  }
+
+  .hud-scale-bottom-center {
+    transform: scale(var(--ui-scale, 1));
+    transform-origin: bottom center;
+  }
+
+  .hud-scale-bottom-right {
+    transform: scale(var(--ui-scale, 1));
+    transform-origin: bottom right;
+  }
+
+  /* Forged heavy iron & aged brass plaque button (no diagonal stripes, no side dots) */
+  .slavic-iron-plaque {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(168, 128, 72, 0.14), transparent 65%),
+      linear-gradient(180deg, #332c26 0%, #221d19 52%, #15120f 100%);
+    color: #e6d1a4;
+    border: 1.5px solid #8a6a3d;
+    border-radius: 3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+    box-shadow:
+      inset 0 0 0 1px rgba(24, 18, 12, 0.85),
+      inset 0 1px 0 rgba(224, 188, 128, 0.24),
+      inset 0 -3px 7px rgba(0, 0, 0, 0.88),
+      0 8px 20px rgba(4, 3, 2, 0.78);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease, border-color 160ms ease;
+  }
+
+  .slavic-iron-plaque:hover {
+    filter: brightness(1.08);
+    border-color: #c2944c;
+    color: #f3e0b8;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 1px rgba(24, 18, 12, 0.85),
+      inset 0 1px 0 rgba(242, 208, 145, 0.36),
+      0 0 16px rgba(186, 128, 52, 0.24),
+      0 10px 24px rgba(0, 0, 0, 0.82);
+  }
+
+  .slavic-iron-plaque:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow: inset 0 0 16px rgba(176, 110, 42, 0.4);
+  }
+
+  /* Heavy hammered antique bronze seal button (for Pause Menu RESUME & primary command plates) */
+  .slavic-bronze-seal {
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(212, 168, 92, 0.24), transparent 64%),
+      linear-gradient(180deg, #543e21 0%, #3a2a15 54%, #261b0d 100%);
+    color: #f2dfb8;
+    border: 1.5px solid #a87e3e;
+    border-radius: 3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+    box-shadow:
+      inset 0 0 0 1px rgba(32, 20, 8, 0.85),
+      inset 0 1px 0 rgba(244, 212, 146, 0.32),
+      inset 0 -2px 6px rgba(12, 7, 3, 0.82),
+      0 6px 18px rgba(0, 0, 0, 0.72);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  }
+
+  .slavic-bronze-seal:hover {
+    filter: brightness(1.09);
+    border-color: #d4a454;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 1px rgba(32, 20, 8, 0.85),
+      inset 0 1px 0 rgba(250, 224, 164, 0.42),
+      0 0 16px rgba(202, 148, 56, 0.28),
+      0 8px 22px rgba(0, 0, 0, 0.78);
+  }
+
+  .slavic-bronze-seal:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  /* Forged iron rivet / carved rune icon stud */
+  .slavic-iron-rivet {
+    background: linear-gradient(180deg, #2b221a 0%, #1b1510 62%, #110d0a 100%);
+    border: 1.5px solid #7e6138;
+    box-shadow:
+      inset 0 0 0 2px rgba(20, 14, 9, 0.88),
+      inset 0 1px 1px rgba(224, 186, 120, 0.2),
+      0 4px 10px rgba(0, 0, 0, 0.72);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .slavic-iron-rivet:hover {
+    border-color: #c8984a;
+    box-shadow:
+      inset 0 0 0 2px rgba(20, 14, 9, 0.88),
+      0 0 12px rgba(196, 142, 62, 0.26),
+      0 6px 12px rgba(0, 0, 0, 0.78);
+  }
+
+  /* Minted / stamped matte metal coin & stone rune seal (zero smartphone gloss) */
+  .slavic-metal-seal {
+    background: #221c17;
+    color: #c4b08c;
+    border: 2px solid #6b5334;
+    box-shadow:
+      inset 0 0 0 2px #14100c,
+      inset 0 2px 4px rgba(0, 0, 0, 0.78),
+      0 3px 6px rgba(0, 0, 0, 0.45);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+  }
+
+  .slavic-metal-seal:hover {
+    border-color: #a67d41;
+    color: #e8d8b9;
+    transform: translateY(-1px);
+  }
+
+  .slavic-metal-seal-active {
+    background: #3d2e1b;
+    color: #f2da9f;
+    border: 2px solid #c69646;
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 2px #24190d,
+      inset 0 1px 3px rgba(235, 194, 118, 0.24),
+      0 0 10px rgba(186, 134, 48, 0.32),
+      0 5px 10px rgba(0, 0, 0, 0.56);
+  }
+
+  /* Gold leaf embossing & glow on chronicle parchment (never flat red) */
+  .slavic-chronicle-active {
+    background:
+      radial-gradient(ellipse at 25% 50%, rgba(206, 152, 56, 0.24), transparent 72%),
+      linear-gradient(90deg, rgba(168, 116, 36, 0.16) 0%, rgba(214, 166, 74, 0.08) 70%, transparent 100%);
+    border-color: rgba(152, 104, 34, 0.65);
+    box-shadow: inset 0 0 14px rgba(176, 122, 42, 0.2), 0 0 12px rgba(202, 146, 52, 0.18);
+  }
+
+  /* Burnt antique gold title imprint on parchment */
+  .slavic-burnt-gold {
+    color: #3d210b;
+    text-shadow:
+      0 1px 0 rgba(242, 206, 128, 0.62),
+      0 -1px 0 rgba(36, 16, 6, 0.45),
+      0 0 14px rgba(164, 108, 32, 0.25);
+  }
+
+  /* Massive bog-oak & riveted bronze hero portrait bezel */
+  .slavic-portrait-frame {
+    background: linear-gradient(180deg, #2a1e14 0%, #160f09 100%);
+    border: 2px solid #967038;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 10px rgba(0, 0, 0, 0.92),
+      inset 0 1px 0 rgba(242, 206, 136, 0.24),
+      0 4px 10px rgba(0, 0, 0, 0.78);
+  }
+
+  /* Carved groove filled with dark coagulated blood */
+  .slavic-blood-groove {
+    background: linear-gradient(180deg, #0b0706 0%, #19100e 65%, #120c0a 100%);
+    border: 1px solid #63482d;
+    border-radius: 4px;
+    box-shadow:
+      inset 0 3px 6px rgba(0, 0, 0, 0.95),
+      inset 0 -1px 2px rgba(90, 26, 20, 0.35),
+      0 1px 0 rgba(212, 174, 114, 0.14);
+  }
+
+  .slavic-blood-fill {
+    background:
+      linear-gradient(180deg, rgba(214, 110, 92, 0.28) 0%, transparent 32%, rgba(28, 4, 3, 0.55) 100%),
+      linear-gradient(90deg, #3c0a07 0%, #63130e 58%, #7d1b14 100%);
+    box-shadow: inset 0 0 6px rgba(24, 3, 2, 0.72);
+  }
+
+  /* Glass vessel filled with glowing icy liquid */
+  .slavic-icy-vessel {
+    background: linear-gradient(180deg, rgba(16, 28, 36, 0.94) 0%, rgba(10, 18, 24, 0.96) 100%);
+    border: 1px solid #597280;
+    border-left: 3px solid #8a6c40;
+    border-right: 3px solid #8a6c40;
+    border-radius: 999px;
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.86),
+      inset 0 1px 1px rgba(190, 232, 250, 0.22),
+      0 1px 0 rgba(212, 174, 114, 0.14);
+  }
+
+  .slavic-icy-fill {
+    background:
+      linear-gradient(180deg, rgba(208, 242, 255, 0.42) 0%, transparent 36%, rgba(10, 32, 46, 0.48) 100%),
+      linear-gradient(90deg, #163d54 0%, #2a6d8e 58%, #4ea0c2 100%);
+    box-shadow: 0 0 8px rgba(82, 168, 204, 0.45);
+  }
+
+  /* Stamped wax & bronze seal buttons (Difficulty / Chapter tokens) */
+  .slavic-seal {
+    background: linear-gradient(180deg, #271d15 0%, #19120c 100%);
+    color: #bfa988;
+    border: 1px solid rgba(132, 99, 54, 0.52);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 0 rgba(220, 182, 118, 0.14), 0 2px 6px rgba(0, 0, 0, 0.58);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .slavic-seal:hover:not(:disabled) {
+    color: #efe1c6;
+    border-color: #b88a44;
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(235, 198, 132, 0.22), 0 0 10px rgba(196, 132, 48, 0.2);
+  }
+
+  .slavic-seal-active {
+    background:
+      radial-gradient(circle at 50% 15%, rgba(218, 162, 74, 0.22), transparent 68%),
+      linear-gradient(180deg, #5c2219 0%, #3d1510 100%);
+    color: #f4d89b;
+    border: 1px solid #d4a250;
+    box-shadow:
+      inset 0 1px 0 rgba(248, 214, 146, 0.32),
+      inset 0 -2px 5px rgba(16, 5, 4, 0.8),
+      0 0 12px rgba(198, 122, 44, 0.28);
+  }
+
+  /* Carved groove & crimson/runic ink vital bars */
+  .slavic-vital-track {
+    background: linear-gradient(180deg, #0e0a07 0%, #1b130d 100%);
+    border: 1px solid #6b5232;
+    border-radius: 6px 2px 6px 2px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(212, 174, 114, 0.12);
+  }
+
+  /* Organic birch-bark & carved-leaf token for mobile floating nodes */
+  .slavic-organic-node {
+    background:
+      radial-gradient(circle at 30% 25%, rgba(212, 162, 82, 0.14), transparent 64%),
+      linear-gradient(168deg, rgba(44, 31, 20, 0.92) 0%, rgba(24, 17, 11, 0.94) 100%);
+    border: 1px solid rgba(176, 134, 72, 0.72);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow:
+      inset 0 1px 0 rgba(242, 208, 133, 0.24),
+      inset 0 -2px 6px rgba(0, 0, 0, 0.8),
+      0 6px 16px rgba(4, 3, 2, 0.72);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .slavic-organic-node:active:not(:disabled) {
+    transform: scale(0.93);
+  }
+
+  .slavic-breathe {
+    animation: slavic-breathe 3.8s ease-in-out infinite;
+  }
+
+  .slavic-damage-shake {
+    animation: slavic-damage-shake 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  /* Birch bark scroll canvas (береста) for Title Screen */
+  .slavic-birch-bark {
+    background-color: #dfd3ba;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.14 0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='120' filter='url(%23b)' opacity='0.12'/%3E%3Cpath d='M12 18h28M96 14h42M24 38h52M118 44h34M8 66h38M76 72h60M28 94h44M110 102h46' stroke='%23432d1c' stroke-opacity='0.34' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M52 24h16M82 54h22M58 84h18' stroke='%232e1c10' stroke-opacity='0.44' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 20% 16%, rgba(255, 251, 240, 0.56), transparent 55%),
+      radial-gradient(ellipse at 86% 84%, rgba(124, 89, 52, 0.34), transparent 56%),
+      linear-gradient(176deg, #ede4d1 0%, #ddd0b5 52%, #c9b592 100%);
+    color: #21140b;
+    border: 2px solid #4a311c;
+    border-radius: 0.45rem 0.25rem 0.5rem 0.3rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(102, 71, 41, 0.45),
+      inset 0 0 26px rgba(72, 44, 20, 0.44),
+      inset 0 1px 0 rgba(255, 253, 246, 0.65),
+      0 20px 50px rgba(0, 0, 0, 0.88);
+  }
+
+  .slavic-birch-ink {
+    color: #231409;
+    text-shadow:
+      0 1px 0 rgba(255, 249, 234, 0.62),
+      0 2px 6px rgba(48, 28, 12, 0.16);
+  }
+
+  /* Compact beveled metallic plates for Squad Formations & Orders */
+  .slavic-metal-plate {
+    background:
+      linear-gradient(180deg, rgba(212, 186, 140, 0.14) 0%, transparent 40%),
+      linear-gradient(180deg, #3c3833 0%, #262320 55%, #181614 100%);
+    color: #cfc3ad;
+    border: 1px solid #6f6250;
+    border-top-color: #9e8b6f;
+    border-bottom-color: #362e24;
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+    box-shadow:
+      inset 0 1px 0 rgba(242, 224, 186, 0.16),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.82),
+      0 2px 6px rgba(0, 0, 0, 0.6);
+    transition: transform 140ms ease, filter 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .slavic-metal-plate:hover:not(:disabled) {
+    filter: brightness(1.1);
+    color: #f4e3c0;
+    border-color: #c2984e;
+    transform: translateY(-1px);
+  }
+
+  .slavic-metal-plate-active {
+    background:
+      linear-gradient(180deg, rgba(240, 198, 112, 0.24) 0%, transparent 46%),
+      linear-gradient(180deg, #5c4627 0%, #3a2b17 58%, #24190c 100%);
+    color: #f7e4b6;
+    border: 1px solid #d4a250;
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 232, 178, 0.34),
+      inset 0 -2px 4px rgba(18, 10, 4, 0.85),
+      0 0 10px rgba(202, 146, 52, 0.28);
+  }
+
+  /* Circular carved bog-oak & hammered bronze medallion for Hero Abilities */
+  .slavic-wood-medallion {
+    background:
+      radial-gradient(circle at 32% 28%, rgba(168, 122, 62, 0.24), transparent 62%),
+      repeating-linear-gradient(135deg, rgba(160, 114, 58, 0.04) 0 2px, rgba(0, 0, 0, 0.12) 2px 7px),
+      radial-gradient(circle at 50% 50%, #312114 0%, #1d130b 68%, #110b06 100%);
+    border: 2.5px solid #967038;
+    border-radius: 9999px;
+    box-shadow:
+      inset 0 0 0 2px #1a1109,
+      inset 0 2px 6px rgba(235, 194, 118, 0.18),
+      inset 0 -4px 10px rgba(0, 0, 0, 0.88),
+      0 5px 12px rgba(0, 0, 0, 0.72);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .slavic-wood-medallion:hover:not(:disabled) {
+    border-color: #cfa050;
+    transform: translateY(-1px) scale(1.03);
+    box-shadow:
+      inset 0 0 0 2px #1a1109,
+      inset 0 2px 8px rgba(246, 214, 148, 0.26),
+      0 0 14px rgba(196, 138, 48, 0.3),
+      0 6px 14px rgba(0, 0, 0, 0.8);
+  }
+
+  .slavic-wood-medallion:active:not(:disabled) {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  .slavic-wood-medallion-auto {
+    border-color: #d6a44b;
+    box-shadow:
+      inset 0 0 0 2px #26180a,
+      inset 0 0 12px rgba(212, 152, 54, 0.28),
+      0 0 12px rgba(206, 146, 48, 0.32),
+      0 5px 12px rgba(0, 0, 0, 0.75);
+  }
+
+  /* Tiny stamped metallic keybind corner chip ([Q], [F], [E], [Space]) */
+  .slavic-keybind-chip {
+    background: linear-gradient(180deg, #4b433a 0%, #27221d 60%, #171411 100%);
+    color: #f3dfb8;
+    border: 1px solid #9f7c46;
+    border-radius: 2px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 194, 0.25),
+      0 2px 4px rgba(0, 0, 0, 0.85);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* Forged molten-ember metal button for PERUN'S WRATH (non-neon crimson iron) */
+  .slavic-molten-metal {
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(194, 62, 34, 0.42), transparent 68%),
+      linear-gradient(180deg, #742218 0%, #52140d 54%, #300a06 100%);
+    color: #f7e2be;
+    border: 2px solid #8a4c32;
+    border-top-color: #b86a42;
+    border-bottom-color: #3d160e;
+    border-radius: 4px;
+    text-shadow: 0 1px 2px rgba(14, 2, 1, 0.96);
+    box-shadow:
+      inset 0 0 0 1px rgba(32, 8, 5, 0.85),
+      inset 0 1px 0 rgba(255, 168, 114, 0.26),
+      inset 0 -3px 10px rgba(20, 4, 2, 0.9),
+      0 0 14px rgba(138, 36, 18, 0.35),
+      0 6px 14px rgba(0, 0, 0, 0.78);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+  }
+
+  .slavic-molten-metal:hover:not(:disabled) {
+    filter: brightness(1.09);
+    border-color: #d0884a;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 1px rgba(32, 8, 5, 0.85),
+      inset 0 1px 0 rgba(255, 190, 134, 0.36),
+      0 0 18px rgba(176, 54, 24, 0.44),
+      0 8px 18px rgba(0, 0, 0, 0.82);
+  }
+
+  .slavic-molten-metal:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* Unified aged-parchment & dark-leather floating HUD tooltip */
+  .slavic-tooltip {
+    background:
+      radial-gradient(ellipse at 25% 15%, rgba(252, 240, 210, 0.38), transparent 60%),
+      linear-gradient(175deg, #dcc89d 0%, #c6ac7b 100%);
+    color: #24150c;
+    border: 2px solid #3e2723;
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 1px rgba(114, 80, 40, 0.55),
+      inset 0 0 12px rgba(58, 34, 14, 0.35),
+      0 10px 24px rgba(0, 0, 0, 0.86);
+  }
+
+  .falcon-soaring {
+    animation: falcon-soar 1300ms cubic-bezier(0.22, 0.68, 0.28, 1) forwards;
+    pointer-events: none;
+  }
+
+  .falcon-soaring .falcon-wing-left {
+    transform-origin: 96px 56px;
+    animation: falcon-wing-flap-left 340ms ease-in-out infinite;
+  }
+
+  .falcon-soaring .falcon-wing-right {
+    transform-origin: 124px 56px;
+    animation: falcon-wing-flap-right 340ms ease-in-out infinite;
+  }
+
+  .owl-soaring {
+    animation: falcon-soar 1250ms cubic-bezier(0.22, 0.68, 0.28, 1) forwards;
+    pointer-events: none;
+  }
+
+  .owl-soaring .owl-wing-left {
+    transform-origin: 96px 56px;
+    animation: falcon-wing-flap-left 300ms ease-in-out infinite;
+  }
+
+  .owl-soaring .owl-wing-right {
+    transform-origin: 124px 56px;
+    animation: falcon-wing-flap-right 300ms ease-in-out infinite;
+  }
+
+  .owl-wood-flicker {
+    animation: owl-wood-flicker 1.15s steps(2, end) infinite;
+  }
+
+  .owl-ash-letter {
+    display: inline-block;
+    animation: owl-ash-scatter 920ms cubic-bezier(0.18, 0.62, 0.34, 1) forwards;
+  }
+
+  .owl-ash-ember {
+    animation: owl-ember-drift 960ms ease-out forwards;
+  }
+
+  /* Compact leather/tag tabs for dense desktop Settings left column */
+  .slavic-settings-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: auto;
+    max-width: 100%;
+    padding: 0.4rem 0.78rem;
+    border-radius: 3px;
+    border: 1px solid rgba(118, 88, 48, 0.56);
+    background: linear-gradient(180deg, #281d13 0%, #19120c 100%);
+    color: #c6b699;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    box-shadow:
+      inset 0 1px 0 rgba(220, 182, 118, 0.12),
+      0 2px 5px rgba(0, 0, 0, 0.55);
+    transition: border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, background 140ms ease, transform 140ms ease;
+  }
+
+  .slavic-settings-tab:hover {
+    color: #f0dfbe;
+    border-color: #b48742;
+    transform: translateX(2px);
+  }
+
+  .slavic-settings-tab-active {
+    background:
+      radial-gradient(ellipse at 24% 50%, rgba(218, 162, 68, 0.24), transparent 72%),
+      linear-gradient(180deg, #4b341a 0%, #312110 100%);
+    color: #f8e2ad;
+    border-color: #d6a44e;
+    box-shadow:
+      inset 0 1px 0 rgba(252, 224, 158, 0.34),
+      0 0 12px rgba(208, 148, 52, 0.32),
+      0 3px 8px rgba(0, 0, 0, 0.72);
+  }
+
+  /* Forged iron & bronze metallic switch (strictly zero green) */
+  .slavic-metal-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 46px;
+    height: 24px;
+    padding: 2px;
+    border-radius: 9999px;
+    border: 1.5px solid #5d4a33;
+    background: linear-gradient(180deg, #100c09 0%, #1c1611 100%);
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.92),
+      0 1px 0 rgba(212, 174, 114, 0.12);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .slavic-metal-switch:hover {
+    border-color: #a98144;
+  }
+
+  .slavic-metal-switch-active {
+    border-color: #c99848;
+    background: linear-gradient(180deg, #271b0e 0%, #392814 100%);
+    box-shadow:
+      inset 0 2px 5px rgba(10, 5, 2, 0.88),
+      0 0 10px rgba(198, 138, 48, 0.26);
+  }
+
+  .slavic-metal-switch-thumb {
+    width: 17px;
+    height: 17px;
+    border-radius: 9999px;
+    border: 1px solid #24170b;
+    background: radial-gradient(circle at 35% 30%, #8f8478 0%, #564e46 68%, #342f2a 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 245, 224, 0.25),
+      0 1px 3px rgba(0, 0, 0, 0.85);
+    transform: translateX(0);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms ease, border-color 160ms ease;
+  }
+
+  .slavic-metal-switch-active .slavic-metal-switch-thumb {
+    transform: translateX(21px);
+    border-color: #3a2308;
+    background: radial-gradient(circle at 35% 30%, #f3cd7e 0%, #be8432 68%, #734b18 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 244, 208, 0.55),
+      0 0 6px rgba(214, 152, 54, 0.45),
+      0 1px 3px rgba(0, 0, 0, 0.88);
+  }
+
+  /* Thin carved wood / iron groove slider with small round bronze knob */
+  .slavic-wood-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .slavic-wood-slider:focus {
+    outline: none;
+  }
+
+  .slavic-wood-slider::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #120c07 0%, #2b1d10 100%);
+    border: 1px solid #6b4e2d;
+    box-shadow:
+      inset 0 1px 3px rgba(0, 0, 0, 0.92),
+      0 1px 0 rgba(212, 174, 114, 0.12);
+  }
+
+  .slavic-wood-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5.5px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #f2cb7a 0%, #bd8434 68%, #6d4717 100%);
+    border: 1.5px solid #2b1808;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 198, 0.48),
+      0 1px 4px rgba(0, 0, 0, 0.88);
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+
+  .slavic-wood-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+    filter: brightness(1.08);
+  }
+
+  .slavic-wood-slider::-moz-range-track {
+    height: 5px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #120c07 0%, #2b1d10 100%);
+    border: 1px solid #6b4e2d;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.92);
+  }
+
+  .slavic-wood-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #f2cb7a 0%, #bd8434 68%, #6d4717 100%);
+    border: 1.5px solid #2b1808;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
+  }
+}
+
+/* Custom dark wood/leather scrollbars — never default bright OS scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #6b4e29 #140e09;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #140e09;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #73532b 0%, #4b3419 100%);
+  border: 1px solid #26190d;
+  border-radius: 3px;
+}
+
+/* High Contrast Accessibility Mode */
+body.high-contrast .slavic-frame,
+body.high-contrast .slavic-leather,
+body.high-contrast .slavic-oak,
+body.high-contrast .slavic-inset,
+body.high-contrast .slavic-stone-tile,
+body.high-contrast .slavic-organic-node,
+body.high-contrast .slavic-metal-plate,
+body.high-contrast .slavic-wood-medallion {
+  background: #000000;
+  border-color: #f5d57a;
+  color: #ffffff;
+}
+
+body.high-contrast .slavic-seal,
+body.high-contrast .slavic-settings-tab,
+body.high-contrast .slavic-metal-switch {
+  background: #050505;
+  border-color: #e8c373;
+  color: #ffffff;
+}
+
+body.high-contrast .slavic-settings-tab-active,
+body.high-contrast .slavic-metal-switch-active {
+  background: #2b1e08;
+  border-color: #ffd87a;
+  color: #fff6da;
+}
+
+body.high-contrast .slavic-parchment,
+body.high-contrast .slavic-birch-bark,
+body.high-contrast .slavic-tooltip {
+  background: #f5ecd7;
+  border-color: #2b1808;
+  color: #0e0703;
+}
+
+@keyframes slavic-breathe {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.09);
+  }
+}
+
+@keyframes slavic-damage-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-3px); }
+  45% { transform: translateX(3px); }
+  68% { transform: translateX(-2px); }
+}
+
+@keyframes falcon-soar {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  20% {
+    transform: translate3d(18px, -18px, 0) scale(1.07) rotate(-5deg);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(135px, -104px, 0) scale(1.02) rotate(-13deg);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(380px, -270px, 0) scale(0.42) rotate(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes falcon-wing-flap-left {
+  0%, 100% { transform: rotate(0deg) scaleY(1); }
+  50% { transform: rotate(-15deg) scaleY(0.76); }
+}
+
+@keyframes falcon-wing-flap-right {
+  0%, 100% { transform: rotate(0deg) scaleY(1); }
+  50% { transform: rotate(15deg) scaleY(0.76); }
+}
+
+@keyframes owl-wood-flicker {
+  0%, 19%, 23%, 52%, 57%, 100% {
+    opacity: 0.94;
+    text-shadow: 0 0 8px rgba(255, 84, 32, 0.85), 0 0 18px rgba(212, 32, 16, 0.55);
+  }
+  20%, 22%, 54% {
+    opacity: 0.38;
+    text-shadow: 0 0 2px rgba(255, 50, 20, 0.25);
+  }
+}
+
+@keyframes owl-ash-scatter {
+  0% {
+    opacity: 1;
+    color: #ff4726;
+    text-shadow: 0 0 14px #ff3318, 0 0 24px #ff7722;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+  24% {
+    opacity: 1;
+    color: #ff5c2b;
+    text-shadow: 0 0 18px #ff2200, 0 0 30px #ff8a2b;
+    transform: translate3d(var(--ash-x, 8px), -4px, 0) scale(1.12) rotate(var(--ash-rot, 8deg));
+    filter: blur(0px);
+  }
+  65% {
+    opacity: 0.65;
+    color: #7c675c;
+    text-shadow: 0 0 4px rgba(180, 60, 20, 0.4);
+    transform: translate3d(calc(var(--ash-x, 8px) * 1.9), 12px, 0) scale(0.74) rotate(calc(var(--ash-rot, 8deg) * 2.2));
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 0;
+    color: #3f3834;
+    transform: translate3d(calc(var(--ash-x, 8px) * 2.6), 28px, 0) scale(0.28) rotate(calc(var(--ash-rot, 8deg) * 3.1));
+    filter: blur(2.2px);
+  }
+}
+
+@keyframes owl-ember-drift {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ember-x, 16px), var(--ember-y, 26px), 0) scale(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slavic-stone-tile,
+  .slavic-banner-cta,
+  .slavic-banner-cta-muted,
+  .slavic-seal,
+  .slavic-organic-node,
+  .slavic-metal-plate,
+  .slavic-wood-medallion,
+  .slavic-molten-metal {
+    transition: none;
+  }
+  .slavic-breathe,
+  .slavic-damage-shake,
+  .falcon-soaring,
+  .falcon-soaring .falcon-wing-left,
+  .falcon-soaring .falcon-wing-right,
+  .owl-soaring,
+  .owl-soaring .owl-wing-left,
+  .owl-soaring .owl-wing-right,
+  .owl-wood-flicker,
+  .owl-ash-letter,
+  .owl-ash-ember {
+    animation: none;
+  }
+}
